@@ -29,8 +29,10 @@ concurrency:
 jobs:
   # Build job
   build:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
+      - run: sudo xcode-select -s /Applications/Xcode_16.4.app
+      - run: xcodebuild -version
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Ruby
